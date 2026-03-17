@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQLgard RPG</title>
+</head>
+
+<body>
+
+<h1>⚔️ Heróis de SQLgard</h1>
+
+<button onclick="proximoTurno()">Próximo Turno</button>
+
+<h2>Status dos Heróis</h2>
+
+<ul id="lista"></ul>
+
+<script>
+
+function carregarHerois(){
+
+fetch("http://127.0.0.1:5000/")
+.then(response => response.json())
+.then(data => {
+
+let lista = document.getElementById("lista")
+
+lista.innerHTML = ""
+
+data.forEach(heroi => {
+
+let item = document.createElement("li")
+
+item.innerText =
+heroi.nome + " | Classe: " + heroi.classe +
+" | HP: " + heroi.hp +
+" | Status: " + heroi.status
+
+lista.appendChild(item)
+
+})
+
+})
+
+}
+
+function proximoTurno(){
+
+fetch("http://127.0.0.1:5000/turno")
+
+.then(() => carregarHerois())
+
+}
+
+carregarHerois()
+
+</script>
+
+</body>
+</html>
